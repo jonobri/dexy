@@ -20,8 +20,13 @@ jobs:
     steps:
       - name: Resolve tag and version
         id: tag
+        # The tag comes in through env, not ${{ }} in the script, so a tag
+        # name can't inject shell. It must also look like a version tag.
+        env:
+          TAG: ${{ github.event.release.tag_name || github.event.inputs.tag }}
         run: |
-          tag="${{ github.event.release.tag_name || github.event.inputs.tag }}"
+          tag="$TAG"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "tag '$tag' is not vX.Y.Z" >&2; exit 1; fi
           if [ -z "$tag" ]; then echo "no tag resolved" >&2; exit 1; fi
           echo "tag=$tag"            >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}"    >> "$GITHUB_OUTPUT"
@@ -41,6 +46,7 @@ jobs:
           repository: jonobri/homebrew-tap
           ssh-key: ${{ secrets.TAP_DEPLOY_KEY }}
           path: tap
+          persist-credentials: true  # the push step below needs the deploy key
 
       - name: Rewrite url + sha256 in the formula
         run: |
