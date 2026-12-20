@@ -5,20 +5,15 @@
   "description": "Keep your MacBook wide awake. For agentic workflows, on the go.",
   "icon": "command-icon.png",
   "author": "jonobri",
-  "categories": ["System"],
+  "categories": [
+    "System"
+  ],
   "license": "MIT",
   "commands": [
     {
-      "name": "menu-bar",
-      "title": "dexy Status",
-      "subtitle": "dexy",
-      "description": "Show and toggle dexy status in the menu bar",
-      "mode": "menu-bar"
-    },
-    {
       "name": "toggle",
-      "title": "Toggle dexy",
-      "subtitle": "dexy",
+      "title": "dexy",
+      "subtitle": "Toggle on/off",
       "description": "Toggle dexy on or off",
       "mode": "no-view"
     },
@@ -35,6 +30,13 @@
       "subtitle": "dexy",
       "description": "Restore normal Mac sleep behavior",
       "mode": "no-view"
+    },
+    {
+      "name": "menu-bar",
+      "title": "dexy Status",
+      "subtitle": "dexy",
+      "description": "Show and toggle dexy status in the menu bar",
+      "mode": "menu-bar"
     }
   ],
   "dependencies": {
