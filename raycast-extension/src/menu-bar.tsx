@@ -1,14 +1,11 @@
 import { MenuBarExtra, showHUD } from "@raycast/api";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { refresh } from "./refresh";
 import { isDexyOn, turnOff, turnOn } from "./utils";
 
 export default function Command() {
-  const [isOn, setIsOn] = useState<boolean | null>(null);
+  const [isOn, setIsOn] = useState(isDexyOn);
   const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    setIsOn(isDexyOn());
-  }, []);
 
   const handleOn = async () => {
     if (isLoading) return;
@@ -16,6 +13,7 @@ export default function Command() {
     try {
       await turnOn();
       setIsOn(true);
+      await refresh();
       await showHUD("dexy ON — Mac will stay awake");
     } catch (error) {
       await showHUD(`dexy: ${(error as Error).message}`);
@@ -30,6 +28,7 @@ export default function Command() {
     try {
       await turnOff();
       setIsOn(false);
+      await refresh();
       await showHUD("dexy OFF — normal sleep restored");
     } catch (error) {
       await showHUD(`dexy: ${(error as Error).message}`);
@@ -37,8 +36,6 @@ export default function Command() {
       setIsLoading(false);
     }
   };
-
-  if (isOn === null) return null;
 
   return (
     <MenuBarExtra

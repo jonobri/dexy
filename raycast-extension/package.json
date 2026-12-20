@@ -15,7 +15,8 @@
       "title": "dexy",
       "subtitle": "Toggle on/off",
       "description": "Toggle dexy on or off",
-      "mode": "no-view"
+      "mode": "no-view",
+      "interval": "1m"
     },
     {
       "name": "turn-on",
@@ -36,7 +37,8 @@
       "title": "dexy Status",
       "subtitle": "dexy",
       "description": "Show and toggle dexy status in the menu bar",
-      "mode": "menu-bar"
+      "mode": "menu-bar",
+      "interval": "1m"
     }
   ],
   "dependencies": {
