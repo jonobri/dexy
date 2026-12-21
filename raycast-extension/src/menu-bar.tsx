@@ -39,7 +39,7 @@ export default function Command() {
 
   return (
     <MenuBarExtra
-      icon={isOn ? "command-icon.png" : "pill-off.png"}
+      icon={isOn ? "pill.png" : "pill-off.png"}
       tooltip={isOn ? "dexy: ON — wide awake" : "dexy: OFF — normal sleep"}
       isLoading={isLoading}
     >
